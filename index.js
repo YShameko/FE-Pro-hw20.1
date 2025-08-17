@@ -85,8 +85,33 @@ function handleTodoListClick(event) {
             $listItem.toggleClass('todo-item--checked', $clickedElement.prop('checked'));
         }
     }
+    else if ($clickedElement.hasClass('todo-item') || $clickedElement.hasClass('todo-item__description')) {
+        const modalWindow = defineModalWindow('Ваше завдання', $listItem.find('.todo-item__description').text(), 'Закрити');
+        modalWindow.show();
+    }
 }
 
+function defineModalWindow (modalTitleStr, modalBodyStr, modalButtonNameStr) {
+    const modalHTML = 
+        `<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="modalLabel">${modalTitleStr}</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    ${modalBodyStr}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">${modalButtonNameStr}</button>
+                </div>
+                </div>
+            </div>
+        </div>`;
+    const $newModalWindow = $(modalHTML);
+    return new bootstrap.Modal($newModalWindow);
+}
 // ----------------------------------------------------------------------------------------------------
 currentTodoList = readTodoList(); 
 renderTodoList(); 
